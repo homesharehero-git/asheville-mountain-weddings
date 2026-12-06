@@ -1,0 +1,68 @@
+{
+  "_note": "Website copy for each venue. Every fact here comes from the Hospitable listing, its photo captions, or public guest reviews. Numbers like capacity, bedrooms, and baths are read from hospitable-properties.json at build time, not typed here.",
+  "venues": [
+    {
+      "id": "cdcd2843-6964-483c-9909-deff92820f36",
+      "key": "winghaven",
+      "slug": "winghaven-estate",
+      "name": "Winghaven Estate",
+      "place": "Fletcher, NC",
+      "area": "Fletcher, 10 to 15 minutes from Asheville",
+      "hook": "A 12-acre mountaintop estate with panoramic Blue Ridge views.",
+      "seoTitle": "Winghaven Estate | Mountaintop Wedding Venue Near Asheville, NC",
+      "seoDescription": "Marry on a private 12-acre mountaintop with Blue Ridge views, 10 to 15 minutes from Asheville. Ceremony lawn, grand foyer, and 8 bedrooms for your wedding party.",
+      "stayUrl": "https://homesharehero.com/stays/asheville-mountain-mansion/",
+      "stayName": "Private Mountain Mansion",
+      "intro": [
+        "Winghaven sits at the top of its own mountain, at the end of a 1.5-mile private gravel drive. It's one of three houses on the mountain, yet it's 10 to 15 minutes from Asheville and about 10 minutes from Asheville Regional Airport.",
+        "Couples marry on the front lawn with the Blue Ridge behind them. The grand foyer, with its marble floors, chandelier, and sweeping staircase, turns into a reception space or a backdrop for photos. When the night winds down, everyone heads to bed without getting in a car."
+      ],
+      "facts": [["Land", "12 private acres"], ["Drive", "1.5-mile private gravel driveway"], ["Asheville", "10 to 15 minutes"], ["Airport", "About 10 minutes to AVL"]],
+      "spaces": [
+        { "name": "Front lawn and ceremony arch", "text": "A wide lawn facing the mountains, with a ceremony arch on site. Guests say the sunsets are the best part.", "photo": 1 },
+        { "name": "Grand foyer and staircase", "text": "Marble floors, a chandelier, and an iron staircase. Couples have used it for receptions, toasts, and portraits.", "photo": 6 },
+        { "name": "Fire pit with a view", "text": "Adirondack chairs and stacked firewood with mountain views.", "photo": 5 },
+        { "name": "Kitchens for caterers", "text": "A fully equipped main kitchen, plus a catering kitchen and a commercial fridge.", "photo": 12 },
+        { "name": "Game room and wet bar", "text": "Pool table, foosball, a TV, and a full wet bar with a mini fridge for the after-party.", "photo": 13 },
+        { "name": "Rooms to get ready", "text": "Eight bedrooms, five with king beds, including a primary suite with a jetted soaking tub.", "photo": 16 }
+      ],
+      "goodToKnow": [
+        "The 1.5-mile driveway is gravel with a gradual climb. Sedans and delivery trucks make it up, but guests describe it as rough and bumpy. Low cars and trailers have a harder time, so plan a shuttle for larger guest counts.",
+        "Winghaven is surrounded by undeveloped land. Bears and other wildlife live here, and we'll share wildlife tips before you arrive.",
+        "Security cameras record at the front door, the back door, and the entrance."
+      ]
+    },
+    {
+      "id": "abdf9e40-96e0-45a6-afcc-e254f7fb33c0",
+      "key": "lakedrive",
+      "slug": "lake-drive-estate",
+      "name": "Lake Drive Estate",
+      "place": "Candler, NC",
+      "area": "Candler, 10 minutes from downtown Asheville",
+      "hook": "A 1929 estate and its modern wing, joined by a sky bridge, overlooking Biltmore Lake.",
+      "seoTitle": "Lake Drive Estate | Historic Wedding Venue Near Asheville, NC",
+      "seoDescription": "A 1929 estate overlooking Biltmore Lake, 10 minutes from downtown Asheville. Lawn ceremonies, a glass solarium for receptions or rain, and 8 bedrooms for your guests.",
+      "stayUrl": "https://homesharehero.com/stays/asheville-biltmore-lake-estate/",
+      "stayName": "Biltmore Lake Estate",
+      "intro": [
+        "Lake Drive Estate is two houses joined into one. The original house was built in 1929 as part of Enka Village, and a wing was added in 2007. A sky bridge with a vintage record console connects them. Together they have 7,400 square feet on 1.5 acres, with a front lawn that looks over Biltmore Lake.",
+        "Couples marry on the front lawn and hold receptions in the glass solarium, which is climate controlled year round. If it rains, the ceremony and reception can move indoors."
+      ],
+      "facts": [["Built", "1929, with a 2007 wing"], ["Size", "7,400 sq ft on 1.5 acres"], ["Asheville", "About 10 minutes downtown"], ["Blue Ridge Parkway", "About 8 minutes"]],
+      "spaces": [
+        { "name": "Glass solarium", "text": "Sliding glass windows open to the front lawn or close for climate control. Couples have held ceremonies, receptions, and rehearsal dinners here.", "photo": 0 },
+        { "name": "Front lawn and gazebo", "text": "A large lawn looking over Biltmore Lake, a gazebo, and a waterfall pond.", "photo": 7 },
+        { "name": "Great room and three dining areas", "text": "The great room joins both wings. Tables combine for seated dinners of 24, and the kitchens are stocked with place settings for 22.", "photo": 13 },
+        { "name": "Fire pit and creek", "text": "Benches around a fire pit next to the creek and waterfall pond. Firewood is delivered before you arrive.", "photo": 9 },
+        { "name": "Getting-ready suites", "text": "A first-floor bedroom with a vanity and a private sunroom, and a second-floor king suite with its own sunroom balcony.", "photo": 18 },
+        { "name": "Speakeasy, billiards, and hot tub", "text": "A speakeasy room with a secret window to the kitchen, a billiards room, and a hot tub for the end of the night.", "photo": 12 }
+      ],
+      "goodToKnow": [
+        "We're not part of the Biltmore Estate or the Biltmore Lake community. The lake is private: no swimming, boating, or events on its shore. The view is yours to enjoy from the lawn.",
+        "The estate is in a residential neighborhood, so amplified music ends earlier here than at Winghaven.",
+        "The 2007 wing is ramp accessible, with a step-in shower and grab bars. That makes it a good fit for grandparents and guests with mobility needs.",
+        "There are two parking areas on site."
+      ]
+    }
+  ]
+}

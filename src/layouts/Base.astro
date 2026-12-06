@@ -1,0 +1,162 @@
+---
+import "../styles/global.css";
+import site from "../data/site.json";
+import { venues, eventTypes, approved } from "../lib/util.js";
+
+interface Props { title: string; description: string; image?: string; overlayNav?: boolean; schema?: object | object[]; }
+const { title, description, image, overlayNav = false, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ?? venues[0].photos[0].url;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/venues/", label: "Venues" },
+  { href: "/weddings/", label: "Weddings" },
+  { href: "/elopements/", label: "Elopements" },
+  { href: "/rehearsal-dinners/", label: "Rehearsal dinners" },
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/faq/", label: "FAQ" },
+];
+const orgSchema = {
+  "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url,
+  description: site.tagline, parentOrganization: { "@type": "Organization", name: site.operator, url: site.operatorUrl },
+};
+const schemas = [orgSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#26392F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://assets.hospitable.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip visually-hidden" href="#main">Skip to content</a>
+  {!approved && (
+    <div class="draft" role="note">Preview only. Event fees and rules on this site are proposals waiting for owner approval.</div>
+  )}
+  <header class:list={["nav", { overlay: overlayNav }]} id="nav">
+    <div class="wrap nav-row">
+      <a class="logo" href="/" aria-label={`${site.name} home`}>
+        <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M2 25 12 10.5l4.8 6.8L20.6 12 30 25Z" fill="currentColor"/><path d="m12 10.5 3 4.3-3-1.4-2.8 1.6Z" fill="#B8924A"/></svg>
+        <span>Asheville Mountain <em>Weddings</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a>)}
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-sm btn-gold" href="/inquire/">Check your date</a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <div class="wrap">
+        {venues.map((v) => <a href={`/venues/${v.slug}/`}>{v.name}</a>)}
+        {nav.slice(1).map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/inquire/">Check your date</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <p class="foot-logo">Asheville Mountain <em>Weddings</em></p>
+        <p>{site.tagline}. Hosted by the team at <a href={site.operatorUrl}>{site.operator}</a>.</p>
+        <a class="btn btn-gold" href="/inquire/">Check your date</a>
+      </div>
+      <div>
+        <p class="eyebrow">Venues</p>
+        {venues.map((v) => <a href={`/venues/${v.slug}/`}>{v.name}</a>)}
+        {venues.map((v) => <a href={v.stayUrl}>Book a stay at {v.name.replace(" Estate", "")} ↗</a>)}
+      </div>
+      <div>
+        <p class="eyebrow">Events</p>
+        {eventTypes.map((t) => <a href={`/${t.slug}/`}>{t.name}</a>)}
+      </div>
+      <div>
+        <p class="eyebrow">Planning</p>
+        <a href="/pricing/">Pricing and policies</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/inquire/">Inquire</a>
+        <a href={site.operatorUrl}>{site.operator} ↗</a>
+      </div>
+    </div>
+    <div class="wrap foot-base">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>Not affiliated with the Biltmore Estate or the Biltmore Lake community.</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+    btn?.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+      nav.classList.toggle("menu-open", open);
+    });
+    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  </script>
+</body>
+</html>
+
+<style>
+  .draft { background: #7A2E1F; color: #fff; text-align: center; font-size: 14px; font-weight: 600; padding: 8px 16px; position: relative; z-index: 60; }
+  .nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); transition: background .25s ease, border-color .25s ease, color .25s ease; }
+  .nav.overlay { position: absolute; inset: auto 0 auto 0; background: transparent; border-color: transparent; color: #fff; }
+  .nav.overlay.menu-open { background: var(--ground); color: var(--ink); }
+  .nav-row { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 500 20px/1 var(--display); letter-spacing: -.01em; }
+  .logo em, .foot-logo em { font-style: italic; color: var(--gold); }
+  .nav:not(.overlay) .logo em { color: var(--gold-ink); }
+  .logo-mark { flex: none; color: currentColor; }
+  .nav-links { display: flex; gap: 22px; font-size: 15px; font-weight: 500; margin-left: auto; }
+  .nav-links a { text-decoration: none; opacity: .8; }
+  .nav-links a:hover, .nav-links a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--gold); }
+  .nav-cta { display: flex; gap: 6px; align-items: center; }
+  .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; position: relative; }
+  .menu-btn span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform .2s ease; }
+  .menu-btn span:first-child { top: 17px; } .menu-btn span:last-child { top: 25px; }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .menu .wrap { display: grid; padding-block: 8px 24px; }
+  .menu a { font: 500 24px/1.1 var(--display); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 1080px) { .nav-links { display: none; } .menu-btn { display: block; } .nav-cta { margin-left: auto; } }
+  @media (max-width: 460px) { .logo { font-size: 17px; } .logo-mark { width: 24px; } .nav-cta .btn { padding: .7em .9em; font-size: 13px; } }
+  @media (min-width: 1081px) { .menu { display: none; } }
+
+  .footer { background: var(--forest); color: var(--on-forest); padding-block: 72px 28px; }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 40px; }
+  .foot-grid > div { display: grid; gap: 10px; align-content: start; }
+  .foot-grid .eyebrow { margin-bottom: 6px; }
+  .foot-grid a:not(.btn) { text-decoration: none; opacity: .85; font-size: 15px; }
+  .foot-grid a:not(.btn):hover { opacity: 1; color: var(--gold); }
+  .foot-logo { font: 500 28px/1.1 var(--display); }
+  .foot-brand p:nth-child(2) { opacity: .8; max-width: 26em; font-size: 15px; margin-bottom: 8px; }
+  .foot-brand p a { text-decoration: underline; opacity: 1 !important; }
+  .foot-brand .btn { justify-self: start; }
+  .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--on-forest) 18%, transparent); font-size: 13px; opacity: .7; }
+  @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
+</style>

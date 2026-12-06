@@ -1,0 +1,170 @@
+---
+import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/Gallery.astro";
+import Reviews from "../../components/Reviews.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
+import VenueCard from "../../components/VenueCard.astro";
+import { venues, terms, eventTypes, feeLines, money, list, baths } from "../../lib/util.js";
+
+export function getStaticPaths() {
+  return venues.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props;
+const t = v.terms;
+const other = venues.find((x) => x.id !== v.id);
+const schema = {
+  "@context": "https://schema.org", "@type": "EventVenue", name: v.name, description: v.hook, url: new URL(`/venues/${v.slug}/`, Astro.site).href,
+  image: v.photos.slice(0, 5).map((p) => p.url),
+  address: { "@type": "PostalAddress", addressLocality: v.place.split(",")[0], addressRegion: "NC", addressCountry: "US" },
+  maximumAttendeeCapacity: t.maxEventGuests,
+};
+const rules = [
+  `Events run between ${terms.eventStart} and ${terms.eventEnd}. Amplified music ends at ${t.musicEnds}.`,
+  `Guests who aren't staying overnight leave by ${terms.guestsLeaveBy}.`,
+  `Up to ${t.maxEventGuests} event guests. Up to ${v.overnightGuests} guests can stay overnight.`,
+  `Events with more than ${t.shuttleOver} guests need a shuttle or ride-share plan.`,
+  ...(t.restroomsOver ? [`Events with more than ${t.restroomsOver} guests need rented restroom facilities.`] : []),
+];
+---
+<Base title={v.seoTitle} description={v.seoDescription} image={v.photos[0].url} schema={schema}>
+  <section class="top">
+    <div class="wrap">
+      <a class="back link" href="/venues/">← Both venues</a>
+      <div class="title-row">
+        <div class="stack">
+          <p class="eyebrow">{v.area}</p>
+          <h1 class="h-l">{v.name}</h1>
+          <p class="lede">{v.hook}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={`/inquire/?venue=${v.slug}`}>Check your date</a>
+          <a class="btn" href={v.stayUrl}>Book lodging</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap"><Gallery v={v} /></section>
+
+  <section class="section-tight">
+    <div class="wrap body-grid">
+      <div class="stack-l">
+        <div class="prose">{v.intro.map((p) => <p class="big">{p}</p>)}</div>
+        <dl class="facts">
+          <div><dt>Event guests</dt><dd>Up to {t.maxEventGuests}</dd></div>
+          <div><dt>Sleeps</dt><dd>{v.overnightGuests} guests</dd></div>
+          <div><dt>Bedrooms</dt><dd>{v.bedrooms}{v.kingBeds ? ` (${v.kingBeds} king)` : ""}</dd></div>
+          <div><dt>Bathrooms</dt><dd>{v.bathrooms}</dd></div>
+          {v.facts.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
+        </dl>
+      </div>
+      <aside class="side card">
+        <p class="eyebrow">Event fees</p>
+        <table class="fees">
+          <tbody>
+            {eventTypes.map((et) => feeLines(v, et.key).map((l, i) => (
+              <tr><td><a href={`/${et.slug}/`}>{et.single}</a><br /><span class="muted small">{l.guests}</span></td><td class="fee">{l.fee}</td></tr>
+            )))}
+          </tbody>
+        </table>
+        <p class="small muted">Event fees are added to your lodging. Book the whole home for at least {terms.minNights} nights, including your event day, and pay a refundable {money(terms.eventDeposit)} event deposit.</p>
+        <a class="btn btn-primary" href={`/inquire/?venue=${v.slug}`}>Get a quote</a>
+        <a class="link small" href="/pricing/">Full pricing and policies →</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Spaces</p>
+        <h2 class="h-l">Where your day happens</h2>
+      </div>
+      <div class="grid-3">
+        {v.spaces.map((s) => {
+          const p = v.photos[s.photo] ?? v.photos[0];
+          return (
+            <figure class="space card">
+              <img src={p.thumb} alt={p.caption || s.name} loading="lazy" />
+              <figcaption><h3 class="h-s">{s.name}</h3><p class="muted">{s.text}</p></figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="stack">
+        <p class="eyebrow">Event rules</p>
+        <h2 class="h-m">The short version</h2>
+        <ul class="plain">{rules.map((r) => <li>{r}</li>)}</ul>
+        <p class="muted">Not allowed: {list(terms.notAllowed)}.</p>
+        <a class="link" href="/pricing/#policies">All policies →</a>
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Good to know</p>
+        <h2 class="h-m">Before you book</h2>
+        <ul class="plain">{v.goodToKnow.map((g) => <li>{g}</li>)}</ul>
+        <p class="muted">Check-in is at {v.checkin} and checkout is at {v.checkout}. {v.pets ? "Dogs are welcome with a booking." : ""}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt"><div class="wrap"><Reviews v={v} limit={6} /></div></section>
+
+  <section class="section dark">
+    <div class="wrap lodging">
+      <div class="stack">
+        <p class="eyebrow">Lodging</p>
+        <h2 class="h-l">Book the home for your wedding weekend</h2>
+        <p class="lede">The event fee covers your event. Lodging is booked separately at the home's nightly rate. See open dates and prices, and book direct with our team on HomeShareHero, where the home is listed as {v.stayName}.</p>
+        <p class="spec"><span>Sleeps <b>{v.overnightGuests}</b></span><span><b>{v.bedrooms}</b> bedrooms</span><span><b>{v.beds}</b> beds</span><span><b>{baths(v.bathrooms)}</b></span></p>
+        <div class="btn-row"><a class="btn btn-gold" href={v.stayUrl}>See dates and nightly rates ↗</a><a class="btn btn-light" href={`/inquire/?venue=${v.slug}`}>Ask about your event first</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inquire">
+    <div class="wrap form-grid">
+      <div class="stack">
+        <h2 class="h-l">Is {v.name} open on your date?</h2>
+        <p class="lede">Send your date, guest count, and budget. We'll reply with availability and a quote.</p>
+        <p class="muted">Also considering {other.name}? Choose “Both estates” and we'll compare them for you.</p>
+      </div>
+      <InquiryForm venue={v.slug} heading={`Inquire about ${v.name}`} />
+    </div>
+  </section>
+
+  <section class="section-tight alt">
+    <div class="wrap">
+      <p class="eyebrow" style="margin-bottom:20px">The other estate</p>
+      <div class="grid-2"><VenueCard v={other} /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { padding-block: 36px 28px; }
+  .back { font-size: 14px; display: inline-block; margin-bottom: 18px; }
+  .title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+  .body-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .big { font-size: 19px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 0; }
+  .facts div { background: var(--paper); padding: 16px 18px; }
+  .facts dt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .facts dd { margin: 6px 0 0; font: 500 19px/1.3 var(--display); }
+  .side { position: sticky; top: 96px; padding: 26px; display: grid; gap: 16px; }
+  .side .fees td { vertical-align: middle; }
+  .side td a { font-weight: 600; text-decoration: none; }
+  .small { font-size: 14px; }
+  .space { margin: 0; overflow: hidden; }
+  .space img { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; }
+  .space figcaption { padding: 20px 22px 24px; display: grid; gap: 8px; }
+  .plain { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; }
+  .lodging { max-width: 880px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  @media (max-width: 1100px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) { .body-grid, .form-grid { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

@@ -1,0 +1,37 @@
+---
+// Public guest reviews, copied word for word from Hospitable (src/data/reviews.json). No guest names.
+interface Props { v: any; limit?: number; heading?: string; }
+const { v, limit = 4, heading } = Astro.props;
+const items = v.reviews?.featured?.slice(0, limit) ?? [];
+const platformName = { airbnb: "Airbnb", homeaway: "Vrbo", vrbo: "Vrbo", direct: "Direct booking", booking: "Booking.com" };
+const month = (d) => { const [y, m] = d.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleString("en-US", { month: "long", year: "numeric" }); };
+---
+{items.length > 0 && (
+  <div class="reviews">
+    {heading !== "" && (
+      <div class="rv-head">
+        <h2 class="h-m">{heading ?? `What couples say about ${v.name}`}</h2>
+        <p class="score"><span aria-hidden="true">★</span> <b>{v.reviews.average.toFixed(2)}</b> average from {v.reviews.count} guest reviews</p>
+      </div>
+    )}
+    <div class="rv-grid">
+      {items.map((r) => (
+        <figure class="rv">
+          <blockquote>{r.text}</blockquote>
+          <figcaption><span aria-label={`${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}</span> {platformName[r.platform] ?? "Guest"} review, {month(r.date)}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+)}
+<style>
+  .reviews { display: grid; gap: 24px; }
+  .rv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; }
+  .score { color: var(--muted); }
+  .score b { color: var(--ink); font: 500 22px/1 var(--display); }
+  .score span, figcaption span { color: var(--gold); }
+  .rv-grid { columns: 2 360px; column-gap: 18px; }
+  .rv { break-inside: avoid; margin: 0 0 18px; padding: 24px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); display: grid; gap: 14px; }
+  blockquote { margin: 0; font: 400 17px/1.6 var(--body); white-space: pre-line; }
+  figcaption { font-size: 13px; color: var(--muted); }
+</style>

@@ -1,0 +1,145 @@
+---
+import Base from "../layouts/Base.astro";
+import VenueCard from "../components/VenueCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { venues, terms, eventTypes, feeLines, money } from "../lib/util.js";
+
+const V = Object.fromEntries(venues.map((v) => [v.key, v]));
+const pages = {
+  wedding: {
+    title: "Asheville Wedding Venues With Lodging | Private Estate Weddings",
+    description: "Get married at a private estate near Asheville, NC, with room for your wedding party to stay. Lawn ceremonies, indoor receptions, and your own vendors.",
+    h1: "Private estate weddings near Asheville",
+    intro: `Hold your ceremony and reception where your wedding party sleeps. Both estates have hosted weddings since 2022, from a dozen guests to more than a hundred.`,
+    hero: ["winghaven", 1],
+    points: [
+      ["Ceremony on the lawn", "Mountain views at Winghaven, or a lawn overlooking Biltmore Lake at Lake Drive."],
+      ["Reception inside or out", "Use the grand foyer at Winghaven or the glass solarium at Lake Drive, or put up a tent with our approval."],
+      ["Your own vendors", "Bring the licensed, insured caterer, bartender, florist, and photographer you love."],
+      ["A built-in rain plan", "Both estates have indoor spaces where couples have held receptions when the weather turned."],
+    ],
+    quotes: [["winghaven", 0], ["lakedrive", 0], ["winghaven", 1]],
+  },
+  elopement: {
+    title: "Asheville Elopement and Micro-Wedding Venues | Private Estates",
+    description: "Elope near Asheville, NC, at a private estate where your closest people can stay the night. Small ceremonies, vow renewals, and micro-weddings.",
+    h1: "Elopements and micro-weddings near Asheville",
+    intro: `Keep it small and keep everyone close. Up to ${V.winghaven.terms.fees.elopement.max} guests at Winghaven or ${V.lakedrive.terms.fees.elopement.max} at Lake Drive, and every one of them can stay the night.`,
+    hero: ["winghaven", 0],
+    points: [
+      ["A ceremony at sunset", "Say your vows on the lawn as the light goes down over the mountains."],
+      ["Dinner at home", "Cook together in a full kitchen, or bring in a private chef."],
+      ["Everyone stays over", `Winghaven sleeps ${V.winghaven.overnightGuests} and Lake Drive sleeps ${V.lakedrive.overnightGuests}, so no one drives home after the toast.`],
+      ["Vow renewals too", "Celebrating an anniversary? The same fee and rules apply."],
+    ],
+    quotes: [["winghaven", 4], ["lakedrive", 6], ["winghaven", 3]],
+  },
+  rehearsal: {
+    title: "Rehearsal Dinner and Welcome Party Venues Near Asheville, NC",
+    description: "Host your rehearsal dinner or welcome party at a private estate near Asheville, where your family is already staying. Works with any Asheville wedding venue.",
+    h1: "Rehearsal dinners and welcome parties",
+    intro: "Gather everyone the night before, in the house where your family is already staying. It works whether you marry at one of our estates or at another venue in Asheville.",
+    hero: ["lakedrive", 2],
+    points: [
+      ["Dinner for your whole party", `Up to ${V.lakedrive.terms.fees.rehearsal.max} guests at either estate, with caterer-friendly kitchens.`],
+      ["Stay where you celebrate", "Your family sleeps on site, so the morning of the wedding starts calm."],
+      ["Close to other venues", "Both estates are 10 to 15 minutes from Asheville."],
+      ["Getting-ready space", "Suites with natural light for hair, makeup, and photos the next morning."],
+    ],
+    quotes: [["lakedrive", 3], ["lakedrive", 5], ["winghaven", 2]],
+  },
+};
+
+export function getStaticPaths() {
+  return eventTypes.map((t) => ({ params: { eventtype: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const c = pages[t.key];
+const hero = V[c.hero[0]].photos[c.hero[1]];
+const quotes = c.quotes.map(([k, i]) => ({ v: V[k], r: V[k].reviews.featured[i] })).filter((q) => q.r);
+const platformName = { airbnb: "Airbnb", homeaway: "Vrbo", vrbo: "Vrbo", direct: "Direct booking" };
+---
+<Base title={c.title} description={c.description} image={hero.url} overlayNav>
+  <section class="hero">
+    <img src={hero.url} alt={hero.caption || t.name} />
+    <div class="scrim"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">{t.name}</p>
+      <h1 class="h-xl">{c.h1}</h1>
+      <p class="lede">{c.intro}</p>
+      <div class="btn-row"><a class="btn btn-gold" href={`/inquire/?type=${t.key}`}>Check your date</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-4">
+      {c.points.map(([h, p]) => <div class="pt"><h2 class="h-s">{h}</h2><p class="muted">{p}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Event fee</p>
+        <h2 class="h-l">{t.single} pricing</h2>
+        <p class="lede">The event fee is added to your lodging, which is booked at the home's nightly rate for at least {terms.minNights} nights. A refundable {money(terms.eventDeposit)} event deposit applies.</p>
+      </div>
+      <div class="grid-2">
+        {venues.map((v) => (
+          <div class="card fee-card">
+            <h3 class="h-m"><a href={`/venues/${v.slug}/`}>{v.name}</a></h3>
+            <table class="fees"><tbody>
+              {feeLines(v, t.key).map((l) => <tr><td>{l.guests}</td><td class="fee">{l.fee}</td></tr>)}
+            </tbody></table>
+            <a class="btn btn-primary btn-sm" href={`/inquire/?venue=${v.slug}&type=${t.key}`}>Get a quote for {v.name}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">In their words</p><h2 class="h-l">From couples and families who stayed</h2></div>
+      <div class="quotes">
+        {quotes.map(({ v, r }) => (
+          <figure class="card q">
+            <blockquote>{r.text}</blockquote>
+            <figcaption><span aria-hidden="true">★★★★★</span> {platformName[r.platform] ?? "Guest"} review of <a href={`/venues/${v.slug}/`}>{v.name}</a></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Choose your estate</p><h2 class="h-l">Two venues, one team</h2></div>
+      <div class="grid-2">{venues.map((v, i) => <VenueCard v={v} photo={i === 0 ? 2 : 0} />)}</div>
+    </div>
+  </section>
+
+  <CtaBand href={`/inquire/?type=${t.key}`} />
+</Base>
+
+<style>
+  .hero { position: relative; min-height: min(78vh, 720px); display: grid; align-items: end; color: #fff; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,22,18,.55) 0%, rgba(15,22,18,.15) 35%, rgba(15,22,18,.75) 100%); }
+  .hero-inner { position: relative; display: grid; gap: 20px; padding-block: 140px clamp(44px, 7vw, 88px); }
+  .hero .eyebrow { color: #F1DDB0; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+  .hero .lede { color: rgba(255,255,255,.9); }
+  .hero .h-xl { font-size: clamp(40px, 6vw, 80px); max-width: 15em; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .pt { display: grid; gap: 10px; align-content: start; border-top: 2px solid var(--gold); padding-top: 18px; }
+  .fee-card { padding: 28px; display: grid; gap: 18px; align-content: start; }
+  .fee-card h3 a { text-decoration: none; }
+  .fee-card .btn { justify-self: start; }
+  .quotes { columns: 3 300px; column-gap: 18px; }
+  .q { break-inside: avoid; margin: 0 0 18px; padding: 24px; display: grid; gap: 14px; }
+  .q blockquote { margin: 0; white-space: pre-line; }
+  .q figcaption { font-size: 13px; color: var(--muted); }
+  .q figcaption span { color: var(--gold); }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+</style>

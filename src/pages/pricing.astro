@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+import site from "../data/site.json";
+import { venues, terms, eventTypes, feeLines, money, list } from "../lib/util.js";
+const policies = [
+  ["Booking", [
+    `Book the whole home for at least ${terms.minNights} nights, including the night of your event. Lodging is charged at the home's nightly rate.`,
+    "Your date is held once the lodging is booked, the event fee is paid, and the event agreement is signed.",
+    `A refundable ${money(terms.eventDeposit)} event deposit is due with the event fee. We return it after a walkthrough shows no damage and everything is cleaned up.`,
+  ]],
+  ["Hours and noise", [
+    `Events run between ${terms.eventStart} and ${terms.eventEnd}.`,
+    `Amplified music ends at ${list(venues.map((v) => `${v.terms.musicEnds} at ${v.name}`))}.`,
+    `Guests who aren't staying overnight leave by ${terms.guestsLeaveBy}.`,
+    `Vendors can arrive from ${terms.vendorArrival} on the event day. Earlier setup can be arranged.`,
+  ]],
+  ["Guests, parking, and restrooms", [
+    ...venues.map((v) => `${v.name}: up to ${v.terms.maxEventGuests} event guests, ${v.overnightGuests} overnight. Events with more than ${v.terms.shuttleOver} guests need a shuttle or ride-share plan.`),
+    ...venues.filter((v) => v.terms.restroomsOver).map((v) => `At ${v.name}, events with more than ${v.terms.restroomsOver} guests need rented restroom facilities.`),
+  ]],
+  ["Vendors and insurance", [
+    "Bring your own vendors. Caterers, bartenders, and rental companies must be licensed and insured.",
+    "Alcohol for events over 20 guests must be served by a licensed, insured bartender.",
+    `Weddings and rehearsal dinners need a one-day event liability policy of at least ${terms.insurance}, naming us as additional insured. We'll send the details to list.`,
+    "Tents are welcome with our approval of the location.",
+  ]],
+  ["Cleanup", [
+    "Rentals and decorations come down by checkout time the morning after.",
+    "Your caterer or your team takes event trash off site.",
+  ]],
+  ["Not allowed", [`${list(terms.notAllowed).replace(/^./, (c) => c.toUpperCase())}.`, "Events on the shore of Biltmore Lake, which is private."]],
+];
+---
+<Base title="Wedding Venue Pricing and Policies | Asheville Mountain Weddings" description={`Event fees for weddings, elopements, and rehearsal dinners at two private estates near Asheville. Weddings from ${money(Math.min(...venues.flatMap((v) => feeLines(v, "wedding").map((l) => l.raw))))} plus lodging.`}>
+  <section class="section-tight">
+    <div class="wrap stack">
+      <p class="eyebrow">Pricing and policies</p>
+      <h1 class="h-l">What it costs, in plain numbers</h1>
+      <p class="lede">You pay for two things: lodging at the home's nightly rate, and a flat event fee. There's no catering minimum and no required vendor list.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="scroll card">
+      <table class="fees">
+        <thead><tr><th>Event</th>{venues.map((v) => <th><a href={`/venues/${v.slug}/`}>{v.name}</a></th>)}</tr></thead>
+        <tbody>
+          {eventTypes.map((t) => (
+            <tr>
+              <td><a class="ev" href={`/${t.slug}/`}>{t.single}</a></td>
+              {venues.map((v) => <td>{feeLines(v, t.key).map((l) => <div class="line"><span class="fee">{l.fee}</span> <span class="muted">{l.guests.toLowerCase()}</span></div>)}</td>)}
+            </tr>
+          ))}
+          <tr><td>Lodging</td>{venues.map((v) => <td><a class="link" href={v.stayUrl}>Nightly rate, {terms.minNights}-night minimum ↗</a></td>)}</tr>
+          <tr><td>Event deposit</td>{venues.map(() => <td>{money(terms.eventDeposit)}, refundable</td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted note">Optional trip protection is available after you book, separate from any platform coverage. <a class="link" href={site.travelProtection}>Learn about trip protection ↗</a></p>
+  </section>
+
+  <section class="section" id="policies">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Policies</p><h2 class="h-l">The rules that keep the day easy</h2></div>
+      <div class="grid-2 pol">
+        {policies.map(([h, items]) => (
+          <div class="stack"><h3 class="h-s">{h}</h3><ul>{items.map((i) => <li>{i}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Get an exact quote" text="Lodging rates change by season and day of the week. Send your date and guest count and we'll quote lodging and your event together." />
+</Base>
+<style>
+  .scroll { overflow-x: auto; padding: 8px 20px; }
+  .scroll table { min-width: 620px; }
+  .fees thead th a { font: 500 20px/1.2 var(--display); text-transform: none; letter-spacing: 0; color: var(--ink); text-decoration: none; }
+  .ev { font-weight: 600; text-decoration: none; }
+  .line { padding-block: 2px; }
+  .line .fee { font: 500 20px/1.3 var(--display); }
+  .note { margin-top: 16px; font-size: 15px; }
+  .pol ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+</style>

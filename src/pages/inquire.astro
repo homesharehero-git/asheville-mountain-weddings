@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { venues } from "../lib/util.js";
+const p = venues[1].photos[3];
+---
+<Base title="Check Your Wedding Date | Asheville Mountain Weddings" description="Send your date, guest count, and budget to check availability and get a quote for a wedding, elopement, or rehearsal dinner near Asheville.">
+  <section class="section-tight">
+    <div class="wrap grid">
+      <div class="stack side">
+        <p class="eyebrow">Inquire</p>
+        <h1 class="h-l">Check your date</h1>
+        <p class="lede">Tell us when, how many, and roughly what you'd like to spend. We'll reply with availability at both estates and a quote for your event and lodging.</p>
+        <p class="muted">Planners: add your client's details and your timeline in the last box.</p>
+        <figure><img src={p.url} alt={p.caption || "Lake Drive Estate"} /></figure>
+      </div>
+      <InquiryForm heading="Your event" />
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  figure { margin: 12px 0 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; }
+  figure img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } figure { display: none; } }
+</style>

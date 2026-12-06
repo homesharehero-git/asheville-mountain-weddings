@@ -1,0 +1,17 @@
+[build]
+  command = "npm run data && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Keep previews and branch deploys out of search results; only the production site is indexed.
+[context.deploy-preview]
+  command = "npm run data && npm run build && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers"
+[context.branch-deploy]
+  command = "npm run data && npm run build && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers"

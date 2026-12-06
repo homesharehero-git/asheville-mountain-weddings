@@ -1,0 +1,36 @@
+{
+  "_note": "Event fees and rules. status 'proposed' shows a preview banner on every page and must be changed to 'approved' by the owner before the site is published.",
+  "status": "proposed",
+  "minNights": 2,
+  "eventDeposit": 1000,
+  "eventStart": "10:00 AM",
+  "eventEnd": "10:00 PM",
+  "guestsLeaveBy": "10:30 PM",
+  "vendorArrival": "9:00 AM",
+  "insurance": "$1 million",
+  "venues": {
+    "winghaven": {
+      "maxEventGuests": 100,
+      "musicEnds": "10:00 PM",
+      "shuttleOver": 40,
+      "restroomsOver": 50,
+      "fees": {
+        "elopement": { "max": 20, "fee": 500 },
+        "rehearsal": { "max": 50, "fee": 1000 },
+        "wedding": [{ "max": 50, "fee": 2000 }, { "min": 51, "max": 100, "fee": 3500 }]
+      }
+    },
+    "lakedrive": {
+      "maxEventGuests": 50,
+      "musicEnds": "9:00 PM",
+      "shuttleOver": 30,
+      "restroomsOver": null,
+      "fees": {
+        "elopement": { "max": 24, "fee": 500 },
+        "rehearsal": { "max": 50, "fee": 1000 },
+        "wedding": [{ "max": 50, "fee": 2000 }]
+      }
+    }
+  },
+  "notAllowed": ["fireworks", "sky lanterns", "confetti, glitter, rice, or birdseed", "open flames outside the fire pit (candles must be enclosed)"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "asheville-mountain-weddings",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "data": "node scripts/build-data.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.6.0",
+    "astro": "5.18.2"
+  }
+}

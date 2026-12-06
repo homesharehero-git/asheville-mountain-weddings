@@ -1,0 +1,51 @@
+---
+// Photo mosaic with a full-screen viewer. Photos come from Hospitable (src/data/photos.json).
+interface Props { v: any; }
+const { v } = Astro.props;
+const photos = v.photos;
+const id = `gal-${v.key}`;
+---
+<div class="gallery" id={id}>
+  {photos.slice(0, 5).map((p, i) => (
+    <button class={`g g${i}`} type="button" data-open={i} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
+      <img src={i === 0 ? p.url : p.thumb} alt={p.caption || `${v.name} photo ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+    </button>
+  ))}
+  <button class="all btn btn-sm" type="button" data-open="0">View all {photos.length} photos</button>
+  <dialog class="viewer" aria-label={`${v.name} photos`}>
+    <button class="close" type="button" aria-label="Close photos">×</button>
+    <div class="list">
+      {photos.map((p, i) => (
+        <figure id={`${id}-${i}`}>
+          <img src={p.url} alt={p.caption || `${v.name} photo ${i + 1}`} loading="lazy" />
+          {p.caption && <figcaption>{p.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll(".gallery").forEach((g) => {
+    const d = g.querySelector("dialog");
+    g.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
+      d.showModal();
+      document.getElementById(`${g.id}-${b.dataset.open}`)?.scrollIntoView();
+    }));
+    d.querySelector(".close").addEventListener("click", () => d.close());
+  });
+</script>
+<style>
+  .gallery { position: relative; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, clamp(150px, 19vw, 250px)); gap: 8px; border-radius: var(--radius); overflow: hidden; }
+  .g { padding: 0; border: 0; cursor: zoom-in; background: var(--line); overflow: hidden; }
+  .g img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .g:hover img { transform: scale(1.03); }
+  .g0 { grid-row: span 2; }
+  .all { position: absolute; right: 14px; bottom: 14px; background: var(--paper); }
+  .viewer { width: min(1100px, 100vw); max-width: 100vw; height: 100vh; max-height: 100vh; margin: 0 auto; padding: 0; border: 0; background: var(--ground); }
+  .viewer::backdrop { background: rgba(20, 28, 24, .8); }
+  .close { position: sticky; top: 12px; float: right; margin: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font-size: 26px; cursor: pointer; z-index: 2; }
+  .list { display: grid; gap: 24px; padding: 64px clamp(12px, 4vw, 48px) 48px; }
+  .list figure { margin: 0; display: grid; gap: 8px; }
+  .list figcaption { font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 140px; } .g0 { grid-column: span 2; grid-row: auto; } .g3, .g4 { display: none; } }
+</style>

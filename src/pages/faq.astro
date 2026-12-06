@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { venues, terms, money, list } from "../lib/util.js";
+const W = venues.find((v) => v.key === "winghaven"), L = venues.find((v) => v.key === "lakedrive");
+const faqs = [
+  ["How many guests can attend?", `Up to ${W.terms.maxEventGuests} at ${W.name} and up to ${L.terms.maxEventGuests} at ${L.name}, counting everyone at the event.`],
+  ["How many guests can stay overnight?", `${W.name} sleeps ${W.overnightGuests} in ${W.bedrooms} bedrooms. ${L.name} sleeps ${L.overnightGuests} in ${L.bedrooms} bedrooms. Other guests can stay at hotels or rentals nearby.`],
+  ["What does a wedding cost?", `Lodging at the home's nightly rate for at least ${terms.minNights} nights, plus a flat event fee and a refundable ${money(terms.eventDeposit)} deposit. See <a href="/pricing/">pricing and policies</a> for every fee.`],
+  ["Can we bring our own vendors?", "Yes. Bring any caterer, bartender, florist, photographer, or rental company you like, as long as they're licensed and insured."],
+  ["Do you provide a coordinator?", "No. We're your contact for the home, the grounds, and the rules. For the day itself, we recommend hiring a planner or day-of coordinator."],
+  ["What if it rains?", `At ${L.name}, couples move into the glass solarium and great room. At ${W.name}, couples have held receptions in the grand foyer. Tents are welcome at either estate with our approval of the location.`],
+  ["Is there a ceremony arch?", "Yes. Both estates have an arch on site that you're welcome to use or decorate."],
+  ["Can we tour the estate first?", "Yes. Visit in person on a day the home is between guests, or tour it with us on a video call. Ask when you inquire."],
+  ["What time does the event have to end?", `Events end by ${terms.eventEnd}. Amplified music ends at ${list(venues.map((v) => `${v.terms.musicEnds} at ${v.name}`))}. Guests who aren't staying overnight leave by ${terms.guestsLeaveBy}.`],
+  ["Can buses and vendor trucks reach Winghaven?", `The 1.5-mile private driveway is gravel with a gradual climb. Vendors and sedans make it up, but guests describe it as rough. We require a shuttle or ride-share plan for events with more than ${W.terms.shuttleOver} guests, and trailers need a capable truck.`],
+  ["Can we host a rehearsal dinner even if our wedding is elsewhere?", `Yes. Book the home for your family's stay and add the rehearsal dinner fee. Up to ${L.terms.fees.rehearsal.max} guests at either estate.`],
+  ["Are you part of the Biltmore Estate or Biltmore Lake?", `No. ${L.name} overlooks Biltmore Lake but isn't part of the Biltmore Estate or the Biltmore Lake community. The lake is private, so there's no swimming, boating, or events on its shore.`],
+  ["Can we bring our dog?", venues.every((v) => v.pets) ? "Yes, dogs are welcome at both estates. Add them to your booking." : "Ask us when you inquire."],
+  ["Is there accessible lodging for older guests?", `At ${L.name}, the 2007 wing is ramp accessible, with a step-in shower and grab bars.`],
+  ["How close is the airport?", `${W.name} is about 10 minutes from Asheville Regional Airport (AVL).`],
+  ["What are check-in and checkout times?", `Check-in is at ${W.checkin} and checkout is at ${W.checkout}. Ask about early check-in for setup when you inquire.`],
+];
+const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) };
+---
+<Base title="Wedding Venue FAQ | Asheville Mountain Weddings" description="Answers about guest counts, vendors, rain plans, hours, pricing, and lodging at our two private estate wedding venues near Asheville, NC." schema={schema}>
+  <section class="section-tight">
+    <div class="wrap narrow stack">
+      <p class="eyebrow">FAQ</p>
+      <h1 class="h-l">Questions couples and planners ask</h1>
+    </div>
+  </section>
+  <section class="wrap narrow faq" style="padding-bottom:80px">
+    {faqs.map(([q, a]) => <details><summary>{q}</summary><div><p set:html={a} /></div></details>)}
+  </section>
+  <CtaBand heading="Still have a question?" text="Send it with your inquiry and we'll answer it along with your date and quote." />
+</Base>

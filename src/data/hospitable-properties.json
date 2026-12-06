@@ -1,0 +1,647 @@
+{
+ "_note": "Snapshot of Hospitable get-properties for the two event homes (street address and coordinates left out). Re-export to refresh.",
+ "exportedAt": "2026-12-06",
+ "data": [
+  {
+   "id": "abdf9e40-96e0-45a6-afcc-e254f7fb33c0",
+   "name": "33 Lake Drive",
+   "public_name": "Asheville 8BR Lakefront w/ Hot Tub • Sleeps 24",
+   "summary": "You've found it! This house is absolutely amazing. You and your guests will love staying here. The unique design brings 2 full houses together into one grand estate in an unmatched location.\n\nSleep 24, comfortably!\n8 BEDROOM\n4 FULL BATHS\n2 HALF BATHS\n6 KING BEDS\n5 QUEEN BEDS\n1.5 ACRE PRIVACY\n7400 SQ FT\n2 LIVING ROOMS\nSOLARIUM\nSKY BRIDGE\nPool Table\nFire Pit\n1 GIG WiFi\n\nSteeped in history and elegance!",
+   "description": "Welcome to your stunning 8-bedroom retreat just minutes from downtown Asheville. This exquisite Airbnb is the perfect destination for you and your fellow travelers if you're seeking an unforgettable stay in the heart of the Blue Ridge Mountains and Asheville activities.\n\nAs you step inside, you'll be greeted by a spacious and well appointed interior, blending contemporary style with 1920s grandeur. The living area boasts high ceilings, plush furnishings, and a cozy fireplace, creating a warm and inviting atmosphere. The large windows allow ample natural light to flood the room, providing breathtaking views of the surrounding mountain landscape.\n\nThe two fully equipped gourmet kitchens are a culinary enthusiast's dream, featuring modern appliances, granite countertops, and ample space for preparing delicious meals. Adjacent to the kitchen, three stylish dining area awaits, providing ample seating for everyone to gather and enjoy shared meals or engage in lively conversations.\n\nEach of the eight bedrooms has been thoughtfully furnished with comfort in mind. Soft linens, plush mattresses, and tasteful decor create an oasis of relaxation. Some rooms include private balconies, where you can sip your morning coffee while soaking in the serene beauty of the mountains.\n\nAsheville, known for its vibrant arts scene, rich history, and stunning natural beauty, offers an array of activities to suit every interest. Explore the nearby Biltmore Estate, take a scenic hike along the Blue Ridge Parkway, or indulge in the city's renowned craft breweries and local cuisine. After a day of exploration, return to the comfort of your private oasis, where you can gather in large solarium to watch the sunset over the mountains or enjoy a cozy bonfire under the starry night sky.\n\nWhether you're seeking adventure or relaxation, this 8 bedroom Airbnb in Asheville is the epitome of historic grandeur and comfort. Book your stay today and create lifelong memories in this enchanting mountain retreat.\n\nGuests have full private access to the estate.\n\nI am a professional host but this is a personal property. You will receive personalized attention from myself and your co-hosts. We value your privacy and invite you to enjoy your stay.\n\nLOCATION LOCATION LOCATION\n\nYour home away from home sits right on Biltmore Lake. You will be just down the street from Wicked Weed West, 10 minutes to Central Downtown Asheville, 8 minutes to the Blue Ridge Parkway, 5 minutes to Asheville Outlets, and much much more!\n\nUBER, LYFT, or Drive into Downtown Asheville or Biltmore Estate within minutes.\n\nI own a professional luxury hosting company. This property is a personal property that I have designed and operate exclusively for guests. You will have the benefit of a professional luxury host with the added attention that comes with a personal project.\n\nEnjoy!\n\n**All reservations include $10,000 in damage protection. We have you and all of your guests covered.\n\n**We know that sometimes plans change for reasons no one can control — including severe weather, travel disruptions, illness, and other unexpected events. Because these circumstances are outside of our control, we’re unable to provide refunds outside of the cancellation policy associated with your reservation.\n\nAs an added convenience for our guests, we offer optional trip protection directly through us after booking. This coverage is separate from any travel insurance or protection offered by the booking platform.\n\nDepending on the covered reason, the plan may reimburse up to 100% of eligible trip costs for a covered cancellation before your trip begins, and up to 150% of eligible trip costs for covered interruptions after your trip has started.\n\nWe strongly encourage guests to consider adding coverage, especially when traveling during seasons when weather or other unexpected disruptions may affect travel plans. We’re happy to provide the trip protection option after your reservation is confirmed.\n\n**We are not part of The Biltmore Estate or the Biltmore Lake HOA community. The lake, like most lakes in the immediate Asheville area, is private and does not allow public swimming or boating. The closest \"true lake\" experience would probably be Lake Junaluska or Lake Lure.\n\nThe views are included and unrestricted though!",
+   "amenities": [
+    "ac",
+    "air_hockey_table",
+    "alfresco_dining",
+    "babysitter_recommendations",
+    "baking_sheet",
+    "barbeque_utensils",
+    "bathtub",
+    "bbq",
+    "bed_linens",
+    "bicycle",
+    "blender",
+    "board_games",
+    "body_soap",
+    "carbon_monoxide_detector",
+    "ceiling_fan",
+    "changing_table",
+    "chef",
+    "childrens_bike",
+    "childrens_books_and_toys",
+    "childrens_dinnerware",
+    "cleaning_before_checkout",
+    "cleaning_products",
+    "clothes_drying_rack",
+    "coffee",
+    "coffee_maker",
+    "conditioner",
+    "cooking_basics",
+    "crib",
+    "dining_table",
+    "dishes_and_silverware",
+    "dishwasher",
+    "dryer",
+    "electric_blankets",
+    "essentials",
+    "ethernet_connection",
+    "extra_pillows_and_blankets",
+    "fire_extinguisher",
+    "fire_pit",
+    "fireplace",
+    "fireplace_guards",
+    "first_aid_kit",
+    "free_on_premise_parking",
+    "freezer",
+    "garden",
+    "hair_dryer",
+    "hammock",
+    "hangers",
+    "heating",
+    "high_chair",
+    "hot_water",
+    "hot_water_kettle",
+    "hypoallergenic_pillow",
+    "ice_machine",
+    "iron",
+    "jacuzzi",
+    "kitchen",
+    "lake_view",
+    "laptop_friendly_workspace",
+    "laundromat_nearby",
+    "life_size_games",
+    "long_term_stays_allowed",
+    "luggage_dropoff_allowed",
+    "microwave",
+    "mini_fridge",
+    "mountain_view",
+    "outdoor_fireplace",
+    "outdoor_seating",
+    "oven",
+    "patio",
+    "playroom",
+    "pool_table",
+    "portable_fans",
+    "private_entrance",
+    "private_living_room",
+    "record_player",
+    "refrigerator",
+    "rice_maker",
+    "room_darkening_shades",
+    "shampoo",
+    "shower",
+    "shower_gel",
+    "smoke_detector",
+    "sound_system",
+    "stair_gates",
+    "stove",
+    "theme_room",
+    "toaster",
+    "travel_crib",
+    "tv",
+    "walk_in_shower",
+    "wardrobe_or_closet",
+    "washer",
+    "waterfront",
+    "wifi",
+    "wine_glasses"
+   ],
+   "capacity": {
+    "max": 24,
+    "bedrooms": 8,
+    "beds": 11,
+    "bathrooms": 5
+   },
+   "room_details": [
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "dining_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "living_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "patio",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "kitchen",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "half_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "garage",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "living_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "half_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "backyard",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "queen_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "dining_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "living_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "exterior",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "patio",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "queen_bed",
+       "quantity": 4
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "kitchen",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "dining_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "patio",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "childrens_playroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "laundry_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "theme_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "laundry_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "library",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "backyard",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "front_yard",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "exterior",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "office",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "hot_tub",
+     "beds": [],
+     "private": true
+    }
+   ],
+   "checkin": "16:00",
+   "checkout": "10:00",
+   "house_rules": {
+    "pets_allowed": true,
+    "smoking_allowed": false,
+    "events_allowed": true,
+    "children_allowed": true,
+    "infants_allowed": true
+   },
+   "address": {
+    "city": "Candler",
+    "state": "NC",
+    "postcode": "28715"
+   },
+   "property_type": "house",
+   "listed": true
+  },
+  {
+   "id": "cdcd2843-6964-483c-9909-deff92820f36",
+   "name": "1030 Winghaven",
+   "public_name": "Mansion on Private Mountain | Minutes to Asheville",
+   "summary": "Experience your own 12-acre mountain estate.\n\nSpread out in 8 bedrooms (5 king).\n\nPool-table game room\nChef-ready kitchen\nPanoramic Blue Ridge views\nMinutes to Biltmore & downtown Asheville yet peacefully secluded.\n\nPerfect for any get away—ample parking & fast Wi-Fi\n\nThe views are unmatched",
+   "description": "You are minutes (10 - 15) from Asheville, Sierra Nevada Brewery, The Airport, and many other amenities. HOWEVER, as there is no land developed around the property you are in a natural environment. There are bears and other wildlife that you may encounter. We will provide information to make sure you're wildlife wise but please remember that you're in a wilderness area tucked right in the middle of a metro area.\n\nMain Floor\n2 King Bedrooms (hallway access to very large full bath - Soaking tub and step in shower)\n1 Queen Bedroom (ensuite half bath)\n2 Twin over Twin beds in the Theater Room\n\nSecond Floor\n3 King Bedrooms\n(1 king bedroom is the primary, with ensuite bathroom - Jetted soaking tub and step in shower with bench)\n1 Futon in a king bedroom (for added space) - This is the bedroom with a king bed and a dedicated work station\n2 Full beds (bunk bed)\n1 Full Bathroom accessible by the bunk bed room or hallway\n\nWelcome to our luxurious Airbnb retreat in the heart of the blue ridge mountains. Nestled on a sprawling 12-acre property, this exceptional vacation rental offers unparalleled mountain views that will take your breath away.\n\nWith 8 spacious bedrooms, this home is perfect for accommodating large groups or multiple families seeking a memorable getaway. Each bedroom is thoughtfully designed and furnished to ensure your utmost comfort, providing a restful haven after a day of exploring the enchanting surrounding landscapes.\n\nAs you step outside, you'll be greeted by the grandeur of the Blue Ridge Mountains stretching across the horizon. The 12-acre estate offers ample opportunities for nature lovers and outdoor enthusiasts to explore, from hiking and picnicking to simply basking in the tranquility of the scenic surroundings. The ever-changing mountain vistas provide a captivating backdrop for memorable moments with loved ones.\n\nBack inside, the living spaces exude a perfect blend of sophistication and cozy warmth. The common areas are adorned with tasteful decor and feature large windows that frame the stunning mountain panoramas. You can lounge by the fireplace, gather around the dining table for delightful meals, or whip up your favorite recipes in the fully equipped kitchen with large groups in mind. We also have private chef and catering recommendations available.\n\nWhether you're seeking adventure, relaxation, or a bit of both, this Airbnb has it all. Immerse yourself in the beauty of the mountains, unwind in the theater room, and create cherished memories with your loved ones in this extraordinary mountain retreat.\n\nBook your stay now for an unforgettable experience that will leave you yearning to return.\n\nThis magnificent property sits at the end of a 1.5 mile private driveway. We regularly have delivery vehicles, front wheel drive sedans, and just about any vehicle you can imagine come up the drive. While it is gravel, it is a gradual incline and pretty easy going.\n\nGuests have private access to the entire property.\n\nWe allow guest the privacy to enjoy the property but are available to help with any questions or travel tips.\n\nThe property is located right on the boundary of Fletcher and Fairview within sight of Asheville. Literally, in this case you have an incredible panoramic view.\n\nThere's about a mile and a half private drive way. The driveway is not steep and can be managed in just about any type of vehicle even in winter.\n\nThis house is one of 3 on the entire mountain, but you're right in the middle of the Asheville metro area, 10 minutes to Asheville Airport and Sierra Nevada Tap Room.\n\nThis is a secluded private property. You can enjoy the surrounding acreage on foot. To get to Asheville or surrounding areas you will want a car or to hire a service.\n\nUber and other ride-share will pickup\n\nSecurity cameras are located at the back door, front door, and entrance. These record and can be accessed remotely. This is to keep an eye on wildlife activity when the property is vacant.\n\n**A security deposit or damage waiver is required. This will be after your booking is confirmed. $125 damage waiver covers up to $5000. Or guests can choose a $5000 damage deposit. This help protect you and all of your guests from unintentional damage to the property for a worry free stay.\n\n**We know that sometimes plans change for reasons no one can control — including severe weather, travel disruptions, illness, and other unexpected events. Because these circumstances are outside of our control, we’re unable to provide refunds outside of the cancellation policy associated with your reservation.\n\nAs an added convenience for our guests, we offer optional trip protection directly through us after booking. This coverage is separate from any travel insurance or protection offered by the booking platform.\n\nDepending on the covered reason, the plan may reimburse up to 100% of eligible trip costs for a covered cancellation before your trip begins, and up to 150% of eligible trip costs for covered interruptions after your trip has started.\n\nWe strongly encourage guests to consider adding coverage, especially when traveling during seasons when weather or other unexpected disruptions may affect travel plans. We’re happy to provide the trip protection option after your reservation is confirmed.",
+   "amenities": [
+    "ac",
+    "air_hockey_table",
+    "alfresco_dining",
+    "baby_bath",
+    "baby_monitor",
+    "babysitter_recommendations",
+    "baking_sheet",
+    "barbeque_utensils",
+    "bathtub",
+    "bbq",
+    "bed_linens",
+    "bicycle",
+    "blender",
+    "board_games",
+    "body_soap",
+    "books",
+    "carbon_monoxide_detector",
+    "ceiling_fan",
+    "childrens_books_and_toys",
+    "childrens_dinnerware",
+    "city_view",
+    "cleaning_before_checkout",
+    "cleaning_products",
+    "clothes_drying_rack",
+    "coffee",
+    "coffee_maker",
+    "conditioner",
+    "cooking_basics",
+    "crib",
+    "dining_table",
+    "dishes_and_silverware",
+    "dishwasher",
+    "dryer",
+    "essentials",
+    "ethernet_connection",
+    "exercise_equipment",
+    "extra_pillows_and_blankets",
+    "fire_extinguisher",
+    "fire_pit",
+    "fireplace",
+    "fireplace_guards",
+    "first_aid_kit",
+    "free_on_premise_parking",
+    "freezer",
+    "game_console",
+    "garden",
+    "garden_view",
+    "hair_dryer",
+    "hammock",
+    "hangers",
+    "heating",
+    "high_chair",
+    "home_theater",
+    "hot_water",
+    "hot_water_kettle",
+    "iron",
+    "jacuzzi",
+    "kitchen",
+    "laptop_friendly_workspace",
+    "life_size_games",
+    "long_term_stays_allowed",
+    "microwave",
+    "mini_fridge",
+    "mountain_view",
+    "outdoor_fireplace",
+    "outdoor_seating",
+    "oven",
+    "patio",
+    "pool_table",
+    "portable_fans",
+    "private_entrance",
+    "private_living_room",
+    "record_player",
+    "refrigerator",
+    "rice_maker",
+    "room_darkening_shades",
+    "shampoo",
+    "shower_gel",
+    "smoke_detector",
+    "sound_system",
+    "stair_gates",
+    "stove",
+    "street_parking",
+    "toaster",
+    "travel_crib",
+    "tv",
+    "valley_view",
+    "wardrobe_or_closet",
+    "washer",
+    "wifi",
+    "wine_glasses"
+   ],
+   "capacity": {
+    "max": 20,
+    "bedrooms": 8,
+    "beds": 13,
+    "bathrooms": 3.5
+   },
+   "room_details": [
+    {
+     "type": "kitchen",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "patio",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "movie_theater",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "backyard",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      },
+      {
+       "type": "sofa_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "living_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "full_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "half_bathroom",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "king_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "queen_bed",
+       "quantity": 1
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "exterior",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "double_bed",
+       "quantity": 2
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "bedroom",
+     "beds": [
+      {
+       "type": "single_bed",
+       "quantity": 4
+      }
+     ],
+     "private": true
+    },
+    {
+     "type": "office",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "patio",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "balcony",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "game_room",
+     "beds": [],
+     "private": true
+    },
+    {
+     "type": "dining_room",
+     "beds": [],
+     "private": true
+    }
+   ],
+   "checkin": "16:00",
+   "checkout": "10:00",
+   "house_rules": {
+    "pets_allowed": true,
+    "smoking_allowed": false,
+    "events_allowed": true,
+    "children_allowed": true,
+    "infants_allowed": true
+   },
+   "address": {
+    "city": "Fletcher",
+    "state": "NC",
+    "postcode": "28732"
+   },
+   "property_type": "house",
+   "listed": true
+  }
+ ]
+}

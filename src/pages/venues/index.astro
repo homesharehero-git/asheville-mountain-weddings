@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import VenueCard from "../../components/VenueCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { venues, terms, feeLines, money } from "../../lib/util.js";
+const rows = [
+  ["Setting", (v) => v.hook],
+  ["Where", (v) => v.area],
+  ["Event guests", (v) => `Up to ${v.terms.maxEventGuests}`],
+  ["Overnight guests", (v) => `Up to ${v.overnightGuests}`],
+  ["Bedrooms and baths", (v) => `${v.bedrooms} bedrooms, ${v.bathrooms} baths`],
+  ["Wedding fee", (v) => feeLines(v, "wedding").map((l) => `${l.fee} (${l.guests.toLowerCase()})`).join(" · ")],
+  ["Amplified music ends", (v) => v.terms.musicEnds],
+  ["Rain plan", (v) => v.key === "lakedrive" ? "Glass solarium and great room" : "Grand foyer and indoor living spaces"],
+];
+---
+<Base title="Wedding Venues Near Asheville, NC | Asheville Mountain Weddings" description="Compare our two private estate wedding venues near Asheville: Winghaven, a 12-acre mountaintop, and Lake Drive, a 1929 estate overlooking Biltmore Lake.">
+  <section class="section-tight">
+    <div class="wrap stack">
+      <p class="eyebrow">The venues</p>
+      <h1 class="h-l">Two private estates near Asheville</h1>
+      <p class="lede">Both are whole-home rentals that host one wedding party at a time. Here's how they compare.</p>
+    </div>
+  </section>
+  <section class="wrap grid-2">{venues.map((v, i) => <VenueCard v={v} photo={i === 0 ? 2 : 0} />)}</section>
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h-m" style="margin-bottom:24px">Side by side</h2>
+      <div class="scroll">
+        <table class="fees compare">
+          <thead><tr><th></th>{venues.map((v) => <th><a href={`/venues/${v.slug}/`}>{v.name}</a></th>)}</tr></thead>
+          <tbody>{rows.map(([label, fn]) => <tr><th scope="row">{label}</th>{venues.map((v) => <td>{fn(v)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px">Event fees are added to lodging, which is booked at each home's nightly rate for at least {terms.minNights} nights. A refundable {money(terms.eventDeposit)} event deposit applies to every event.</p>
+    </div>
+  </section>
+  <CtaBand heading="Not sure which estate fits?" text="Tell us your date, guest count, and the feel you're after. We'll recommend one, or quote both." />
+</Base>
+<style>
+  .scroll { overflow-x: auto; }
+  .compare { min-width: 640px; }
+  .compare thead th a { font: 500 22px/1.2 var(--display); text-transform: none; letter-spacing: 0; color: var(--ink); text-decoration: none; }
+  .compare tbody th { width: 22%; }
+</style>

@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { venues } from "../lib/util.js";
+---
+<Base title="Thank You | Asheville Mountain Weddings" description="Your inquiry was sent.">
+  <section class="section">
+    <div class="wrap narrow stack">
+      <p class="eyebrow">Inquiry sent</p>
+      <h1 class="h-l">Thank you. We'll be in touch.</h1>
+      <p class="lede">We'll check your date at both estates and reply by email with availability and a quote.</p>
+      <p class="muted">While you wait, you can look at open dates and nightly rates for each home:</p>
+      <div class="btn-row">{venues.map((v) => <a class="btn" href={v.stayUrl}>{v.name} dates ↗</a>)}</div>
+      <p><a class="link" href="/">← Back to the home page</a></p>
+    </div>
+  </section>
+</Base>

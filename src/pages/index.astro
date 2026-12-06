@@ -1,0 +1,144 @@
+---
+import Base from "../layouts/Base.astro";
+import VenueCard from "../components/VenueCard.astro";
+import Reviews from "../components/Reviews.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { venues, eventTypes, fromFee, terms, list } from "../lib/util.js";
+const wing = venues.find((v) => v.key === "winghaven");
+const lake = venues.find((v) => v.key === "lakedrive");
+const hero = wing.photos[1];
+const totalReviews = venues.reduce((n, v) => n + v.reviews.count, 0);
+const steps = [
+  { n: "1", t: "Send your date", d: "Tell us your date, guest count, and budget. We'll confirm which estate fits and send a quote." },
+  { n: "2", t: "Tour the estate", d: "Visit in person on a day the home is between guests, or walk through it with us on a video call." },
+  { n: "3", t: "Book the home and your event", d: `Book the whole home for at least ${terms.minNights} nights, then sign a short event agreement.` },
+  { n: "4", t: "Bring your people", d: "Your caterer, photographer, and florist work on site. Your wedding party sleeps on site." },
+];
+---
+<Base
+  title="Asheville Mountain Weddings | Private Estate Wedding Venues Near Asheville, NC"
+  description={`Two private estates near Asheville for weddings, elopements, and rehearsal dinners. Your guests stay on site. Winghaven sleeps ${wing.overnightGuests}; Lake Drive sleeps ${lake.overnightGuests}.`}
+  image={hero.url}
+  overlayNav
+>
+  <section class="hero">
+    <img src={hero.url} alt={hero.caption || "Ceremony arch on the lawn at Winghaven Estate with Blue Ridge views"} />
+    <div class="scrim"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Weddings near Asheville, North Carolina</p>
+      <h1 class="h-xl">Get married at <em class="accent">home</em> in the Blue Ridge.</h1>
+      <p class="lede">Two private estates for weddings, elopements, and rehearsal dinners. Say your vows on the lawn, and keep your whole wedding party under one roof.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/inquire/">Check your date</a>
+        <a class="btn btn-light" href="/venues/">See the venues</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The venues</p>
+        <h2 class="h-l">Two estates, ten to fifteen minutes from Asheville</h2>
+        <p class="lede">Pick the mountaintop or the lakeside. Each one is booked by one group at a time, so the whole property is yours for the weekend.</p>
+      </div>
+      <div class="grid-2">
+        <VenueCard v={wing} photo={2} />
+        <VenueCard v={lake} photo={0} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we host</p>
+        <h2 class="h-l">Big day, small day, or the night before</h2>
+      </div>
+      <div class="grid-3">
+        {eventTypes.map((t) => (
+          <a class="type card" href={`/${t.slug}/`}>
+            <h3 class="h-s">{t.name}</h3>
+            <p class="muted">{t.blurb}</p>
+            <p class="from">Event fee from <b>{fromFee(t.key)}</b>, plus lodging</p>
+            <span class="link">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap why">
+      <div class="stack">
+        <p class="eyebrow">Why a private estate</p>
+        <h2 class="h-l">Your venue and your lodging are the same place</h2>
+        <p class="lede">No shuttling between a venue and a hotel block. Get ready in a suite with natural light, marry steps from the front door, and finish the night by the fire pit.</p>
+        <ul class="ticks">
+          <li>Bring your own caterer, bartender, florist, and photographer</li>
+          <li>Room for your wedding party to stay: up to {wing.overnightGuests} at Winghaven, {lake.overnightGuests} at Lake Drive</li>
+          <li>Indoor spaces for receptions and rain plans</li>
+          <li>Rated {list(venues.map((v) => `${v.reviews.average.toFixed(2)} at ${v.name.replace(" Estate", "")}`))} across {totalReviews} guest reviews</li>
+        </ul>
+      </div>
+      <figure class="why-ph"><img src={lake.photos[1].url} alt={lake.photos[1].caption || "Wedding arch in the solarium at Lake Drive Estate"} loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <Reviews v={wing} limit={2} heading="Couples who married here" />
+      <div style="margin-top:18px"><Reviews v={lake} limit={2} heading="" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h-l">From first email to last dance</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => <li class="card"><span class="n">{s.n}</span><h3 class="h-s">{s.t}</h3><p class="muted">{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="inquire">
+    <div class="wrap form-grid">
+      <div class="stack">
+        <p class="eyebrow">Start here</p>
+        <h2 class="h-l">Is your date open?</h2>
+        <p class="lede">Send a few details and we'll reply with availability at both estates and a quote for your event and lodging.</p>
+        <p class="muted">Planners are welcome. Tell us about your client's event and we'll work with your timeline and vendors.</p>
+      </div>
+      <InquiryForm compact />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: min(92vh, 860px); display: grid; align-items: end; color: #fff; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,22,18,.5) 0%, rgba(15,22,18,.15) 30%, rgba(15,22,18,.78) 100%), linear-gradient(90deg, rgba(15,22,18,.45) 0%, rgba(15,22,18,0) 65%); }
+  .hero-inner { position: relative; display: grid; gap: 22px; padding-block: 140px clamp(48px, 8vw, 96px); max-width: 1200px; }
+  .hero .eyebrow { color: #F1DDB0; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+  .hero .lede { color: rgba(255,255,255,.88); }
+  .hero em.accent { color: #E4C98F; }
+  .type { display: grid; gap: 12px; padding: 28px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+  .type:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .from { font-size: 15px; }
+  .from b { font: 500 19px/1 var(--display); }
+  .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .why-ph { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+  .why-ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ticks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; }
+  .ticks li { padding-left: 30px; position: relative; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 16px; height: 9px; border-left: 2px solid var(--gold-ink); border-bottom: 2px solid var(--gold-ink); transform: rotate(-45deg); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .steps li { padding: 26px; display: grid; gap: 10px; align-content: start; }
+  .n { font: italic 500 34px/1 var(--display); color: var(--gold-ink); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  @media (max-width: 900px) { .why, .form-grid { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+</style>

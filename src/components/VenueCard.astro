@@ -1,0 +1,31 @@
+---
+import { baths } from "../lib/util.js";
+interface Props { v: any; photo?: number; }
+const { v, photo = 0 } = Astro.props;
+const p = v.photos[photo] ?? v.photos[0];
+---
+<a class="vcard" href={`/venues/${v.slug}/`}>
+  <div class="ph"><img src={p.url} alt={p.caption || v.name} loading="lazy" /></div>
+  <div class="body">
+    <p class="eyebrow">{v.area}</p>
+    <h3 class="h-m">{v.name}</h3>
+    <p class="muted">{v.hook}</p>
+    <div class="spec">
+      <span>Events up to <b>{v.terms.maxEventGuests}</b> guests</span>
+      <span>Sleeps <b>{v.overnightGuests}</b></span>
+      <span><b>{v.bedrooms}</b> bedrooms</span>
+      <span><b>{baths(v.bathrooms)}</b></span>
+    </div>
+    {v.reviews && <p class="rating"><span aria-hidden="true">★</span> {v.reviews.average.toFixed(2)} from {v.reviews.count} guest reviews</p>}
+    <span class="link">See the venue →</span>
+  </div>
+</a>
+<style>
+  .vcard { display: grid; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+  .vcard:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ph { aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: clamp(20px, 3vw, 30px); display: grid; gap: 12px; }
+  .rating { font-size: 15px; }
+  .rating span { color: var(--gold); }
+</style>
