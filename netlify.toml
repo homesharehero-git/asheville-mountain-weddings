@@ -10,7 +10,7 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Keep previews and branch deploys out of search results; only the production site is indexed.
+# Previews and branch deploys are never indexed; production is noindexed too until terms.json is approved.
 [context.deploy-preview]
   command = "npm run data && npm run build && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers"
 [context.branch-deploy]
