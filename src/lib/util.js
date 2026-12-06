@@ -8,6 +8,7 @@ export const list = (items, word = "and") =>
   items.length < 3 ? items.join(` ${word} `) : `${items.slice(0, -1).join(", ")}, ${word} ${items.at(-1)}`;
 export const baths = (n) => `${n} ${n === 1 ? "bath" : "baths"}`;
 export const approved = terms.status === "approved";
+export const quoteNote = "Every event is different, so we quote each one individually. These are starting prices.";
 
 export const eventTypes = [
   { key: "wedding", slug: "weddings", name: "Weddings", single: "Wedding", blurb: "Ceremony, reception, or both, with your wedding party staying on site." },
@@ -20,6 +21,6 @@ export function feeLines(v, key) {
   const f = v.terms.fees[key];
   if (!f) return [];
   const rows = Array.isArray(f) ? f : [f];
-  return rows.map((r) => ({ guests: r.min ? `${r.min} to ${r.max} guests` : `Up to ${r.max} guests`, fee: money(r.fee), raw: r.fee }));
+  return rows.map((r) => ({ guests: r.min ? `${r.min} to ${r.max} guests` : `Up to ${r.max} guests`, fee: `From ${money(r.fee)}`, raw: r.fee }));
 }
 export const fromFee = (key) => money(Math.min(...venues.flatMap((v) => feeLines(v, key).map((l) => l.raw))));

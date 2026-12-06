@@ -16,7 +16,8 @@ Astro static site for ashevillemountainweddings.com, hosted on Netlify. Sister s
   Hospitable listing, its photo captions, or public guest reviews support.
 - Event fees, guest limits, and rules live only in `src/data/terms.json`. They were proposed by Claude at the
   owner's request and need the owner's approval.
-- Winghaven no longer has a hot tub (a guest review notes it), even though Hospitable still flags `jacuzzi`. Don't list one.
+- Winghaven has a new hot tub (owner confirmed, December 2026). A November 2025 review says there was none at the time.
+- Event fees are starting prices. The owner quotes every event individually, so never present a fee as fixed.
 - Lake Drive Estate is not part of the Biltmore Estate or the Biltmore Lake community, and the lake is private. Keep that note.
 
 ## Writing style

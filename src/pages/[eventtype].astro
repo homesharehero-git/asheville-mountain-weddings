@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import VenueCard from "../components/VenueCard.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { venues, terms, eventTypes, feeLines, money } from "../lib/util.js";
+import { venues, terms, eventTypes, feeLines, money, quoteNote } from "../lib/util.js";
 
 const V = Object.fromEntries(venues.map((v) => [v.key, v]));
 const pages = {
@@ -82,7 +82,7 @@ const platformName = { airbnb: "Airbnb", homeaway: "Vrbo", vrbo: "Vrbo", direct:
       <div class="sec-head">
         <p class="eyebrow">Event fee</p>
         <h2 class="h-l">{t.single} pricing</h2>
-        <p class="lede">The event fee is added to your lodging, which is booked at the home's nightly rate for at least {terms.minNights} nights. A refundable {money(terms.eventDeposit)} event deposit applies.</p>
+        <p class="lede">{quoteNote} The event fee is added to your lodging, which is booked at the home's nightly rate for at least {terms.minNights} nights. A refundable {money(terms.eventDeposit)} event deposit applies.</p>
       </div>
       <div class="grid-2">
         {venues.map((v) => (

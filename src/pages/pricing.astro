@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import CtaBand from "../components/CtaBand.astro";
 import site from "../data/site.json";
-import { venues, terms, eventTypes, feeLines, money, list } from "../lib/util.js";
+import { venues, terms, eventTypes, feeLines, money, list, quoteNote } from "../lib/util.js";
 const policies = [
   ["Booking", [
     `Book the whole home for at least ${terms.minNights} nights, including the night of your event. Lodging is charged at the home's nightly rate.`,
@@ -37,7 +37,7 @@ const policies = [
     <div class="wrap stack">
       <p class="eyebrow">Pricing and policies</p>
       <h1 class="h-l">What it costs, in plain numbers</h1>
-      <p class="lede">You pay for two things: lodging at the home's nightly rate, and a flat event fee. There's no catering minimum and no required vendor list.</p>
+      <p class="lede">You pay for two things: lodging at the home's nightly rate, and an event fee. {quoteNote} There's no catering minimum and no required vendor list.</p>
     </div>
   </section>
 

@@ -4,7 +4,7 @@ import Gallery from "../../components/Gallery.astro";
 import Reviews from "../../components/Reviews.astro";
 import InquiryForm from "../../components/InquiryForm.astro";
 import VenueCard from "../../components/VenueCard.astro";
-import { venues, terms, eventTypes, feeLines, money, list, baths } from "../../lib/util.js";
+import { venues, terms, eventTypes, feeLines, money, list, baths, quoteNote } from "../../lib/util.js";
 
 export function getStaticPaths() {
   return venues.map((v) => ({ params: { slug: v.slug }, props: { v } }));
@@ -67,7 +67,7 @@ const rules = [
             )))}
           </tbody>
         </table>
-        <p class="small muted">Event fees are added to your lodging. Book the whole home for at least {terms.minNights} nights, including your event day, and pay a refundable {money(terms.eventDeposit)} event deposit.</p>
+        <p class="small muted">{quoteNote} Event fees are added to your lodging. Book the whole home for at least {terms.minNights} nights, including your event day, and pay a refundable {money(terms.eventDeposit)} event deposit.</p>
         <a class="btn btn-primary" href={`/inquire/?venue=${v.slug}`}>Get a quote</a>
         <a class="link small" href="/pricing/">Full pricing and policies →</a>
       </aside>

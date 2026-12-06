@@ -32,7 +32,7 @@ const rows = [
           <tbody>{rows.map(([label, fn]) => <tr><th scope="row">{label}</th>{venues.map((v) => <td>{fn(v)}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p class="muted" style="margin-top:16px">Event fees are added to lodging, which is booked at each home's nightly rate for at least {terms.minNights} nights. A refundable {money(terms.eventDeposit)} event deposit applies to every event.</p>
+      <p class="muted" style="margin-top:16px">Fees shown are starting prices, and every event is quoted individually. Event fees are added to lodging, which is booked at each home's nightly rate for at least {terms.minNights} nights. A refundable {money(terms.eventDeposit)} event deposit applies to every event.</p>
     </div>
   </section>
   <CtaBand heading="Not sure which estate fits?" text="Tell us your date, guest count, and the feel you're after. We'll recommend one, or quote both." />
